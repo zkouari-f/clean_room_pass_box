@@ -83,7 +83,6 @@ class CleanroomPassBox:
         else:
             return dist
 
-        pass
 
     def change_servo_a(self, duty_cycle: float) -> None:
         self.servo_a.ChangeDutyCycle(duty_cycle)
