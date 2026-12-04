@@ -16,6 +16,10 @@ def main():
     try:
         while True:
             try:
+                distance = pass_box.get_try_position()
+                print(f"Distance: {distance} cm")
+                time.sleep(2)
+
                 print("Do your things")
             except CleanroomPassBoxError as e:
                 print(f"[WARNING] Sensor/Pass-Box fault: {e}")

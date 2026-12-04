@@ -1,4 +1,7 @@
 import time
+
+import cleanroom_pass_box_error
+
 try:
     import RPi.GPIO as GPIO
 except (ImportError, RuntimeError):
@@ -67,11 +70,19 @@ class CleanroomPassBox:
 
         return pulse_end - pulse_start
 
+    @property
     def measure_tray_position(self) -> float:
         """
         User Story 1: Measures and validates the magnetically coupled sample tray position
         in centimeters [2.0, 400.0] using read_echo_duration().
         """
+
+        dist = round((self.read_echo_duration()* 34300.0) / 2.0, 2)
+        if dist < 2.0 or dist> 400.0:
+            raise cleanroom_pass_box_error(f"wrong reading {dis}cm")
+        else:
+            return dist
+
         pass
 
     def change_servo_a(self, duty_cycle: float) -> None:
