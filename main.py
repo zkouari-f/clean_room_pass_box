@@ -16,7 +16,7 @@ def main():
     try:
         while True:
             try:
-                distance = pass_box.measure_tray_position()
+                print(pass_box.measure_tray_position())
                 print(f"Distance: {distance} cm")
                 time.sleep(2)
 
