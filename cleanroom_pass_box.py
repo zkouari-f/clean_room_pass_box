@@ -79,7 +79,7 @@ class CleanroomPassBox:
 
         dist = round((self.read_echo_duration()* 34300.0) / 2.0, 2)
         if dist < 2.0 or dist> 400.0:
-            raise CleanroomPassBoxError(f"wrong reading {dis}cm")
+            raise CleanroomPassBoxError(f"wrong reading {dist}cm")
         else:
             return dist
 
